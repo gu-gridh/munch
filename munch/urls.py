@@ -13,6 +13,8 @@ from django.conf.urls.static import static
 from django.conf import settings
 from rest_framework import routers
 
+from munch.abstract import auth_views
+
 # Configure admin site
 admin.site.index_title = _('admin.site.index_title')
 admin.site.site_header = _('admin.site.site_header')
@@ -24,6 +26,11 @@ router = routers.DefaultRouter()
 # Basic URL patterns
 urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
+    # Session authentication for the frontend
+    path("api/auth/csrf/", auth_views.CsrfView.as_view(), name="auth-csrf"),
+    path("api/auth/login/", auth_views.LoginView.as_view(), name="auth-login"),
+    path("api/auth/logout/", auth_views.LogoutView.as_view(), name="auth-logout"),
+    path("api/auth/me/", auth_views.MeView.as_view(), name="auth-me"),
 ]
 
 # Include app URLs if they exist
