@@ -26,10 +26,7 @@ router = routers.DefaultRouter()
 # Basic URL patterns
 urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
-    # Session authentication for the frontend
-    path("api/auth/csrf/", auth_views.CsrfView.as_view(), name="auth-csrf"),
-    path("api/auth/login/", auth_views.LoginView.as_view(), name="auth-login"),
-    path("api/auth/logout/", auth_views.LogoutView.as_view(), name="auth-logout"),
+    # Login status for the frontend (users log in via /admin/login/)
     path("api/auth/me/", auth_views.MeView.as_view(), name="auth-me"),
 ]
 
